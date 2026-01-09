@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz App</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="quiz-container" id="quiz-container">
+    <h1>🧠 Space & Science Quiz</h1>
+    <p class="subtitle">Test your knowledge</p>
+
+    <div class="top-info">
+        <span id="progress">Question 1 / 10</span>
+        <span id="score">Score: 0</span>
+    </div>
+
+    <div class="progress-bar">
+        <div id="progress-fill"></div>
+    </div>
+
+    <p id="timer">⏱ 10s</p>
+
+    <div id="question-container">
+        <p id="question"></p>
+    </div>
+
+    <div id="options-container">
+        <button class="option" onclick="checkAnswer(this)"></button>
+        <button class="option" onclick="checkAnswer(this)"></button>
+        <button class="option" onclick="checkAnswer(this)"></button>
+        <button class="option" onclick="checkAnswer(this)"></button>
+    </div>
+
+    <p id="result"></p>
+
+    <p class="credit">CODED BY <span>ARUN</span></p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

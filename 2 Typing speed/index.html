@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Typing Speed Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>⌨️ Typing Speed Test</h1>
+        <p class="subtitle">Test your speed & accuracy in 60 seconds</p>
+
+        <div class="quote-container">
+            <p id="quote">Click start to load a quote...</p>
+        </div>
+
+        <textarea id="input" placeholder="Start typing here..." disabled></textarea>
+
+        <div class="info">
+            <span id="timer">⏱ Time left: 1:00</span>
+            <button class="primary-btn" onclick="startTest()">Start Test</button>
+        </div>
+
+        <button class="secondary-btn" onclick="calculateSpeed()">Check Speed</button>
+
+        <p id="result"></p>
+
+        <footer>
+            <p>Designed & Coded by <span>ARUN</span></p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

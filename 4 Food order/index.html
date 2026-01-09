@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodiess</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="header">
+    <h1>🍽 FOODIESS</h1>
+    <p>Premium Online Food Ordering</p>
+    <div class="cart-badge">🛒 <span id="cart-count">0</span></div>
+</header>
+
+<!-- SEARCH -->
+<div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search dishes..." onkeyup="searchFood()">
+</div>
+
+<!-- FILTER -->
+<div class="filters">
+    <button onclick="filterMenu('all')">All</button>
+    <button onclick="filterMenu('chicken')">Chicken</button>
+    <button onclick="filterMenu('fish')">Fish</button>
+    <button onclick="filterMenu('veg')">Veg</button>
+    <button onclick="filterMenu('pizza')">Pizza</button>
+    <button onclick="filterMenu('dessert')">Dessert</button>
+    <button onclick="filterMenu('drink')">Drinks</button>
+</div>
+
+<main class="main-container">
+
+<!-- MENU -->
+<section class="menu-section">
+
+<!-- CHICKEN -->
+<div class="menu-item chicken"><img src="biryani.jpg"><h3>Chicken Biryani</h3><p>$12.99</p><button onclick="addToCart('Chicken Biryani',12.99)">Add</button></div>
+<div class="menu-item chicken"><img src="butter chicken.jpg"><h3>Butter Chicken</h3><p>$10.99</p><button onclick="addToCart('Butter Chicken',10.99)">Add</button></div>
+<div class="menu-item chicken"><img src="chicken tikka.jpg"><h3>Chicken Tikka</h3><p>$8.99</p><button onclick="addToCart('Chicken Tikka',8.99)">Add</button></div>
+<div class="menu-item chicken"><img src="fried chicken.webp"><h3>Fried Chicken</h3><p>$7.99</p><button onclick="addToCart('Fried Chicken',7.99)">Add</button></div>
+
+<!-- FISH -->
+<div class="menu-item fish"><img src="fish biryani.avif"><h3>Fish Biryani</h3><p>$11.99</p><button onclick="addToCart('Fish Biryani',11.99)">Add</button></div>
+<div class="menu-item fish"><img src="fish fry.jpg"><h3>Fish Fry</h3><p>$7.99</p><button onclick="addToCart('Fish Fry',7.99)">Add</button></div>
+
+<!-- VEG -->
+<div class="menu-item veg"><img src="panner butter masala.webp"><h3>Paneer Butter Masala</h3><p>$9.99</p><button onclick="addToCart('Paneer Butter Masala',9.99)">Add</button></div>
+<div class="menu-item veg"><img src="matar paneer.jpg"><h3>Matar Paneer</h3><p>$8.99</p><button onclick="addToCart('Matar Paneer',8.99)">Add</button></div>
+<div class="menu-item veg"><img src="veg pulao.jpg"><h3>Veg Pulao</h3><p>$7.49</p><button onclick="addToCart('Veg Pulao',7.49)">Add</button></div>
+
+<!-- PIZZA -->
+<div class="menu-item pizza"><img src="chicken pizza.jpg"><h3>Chicken Pizza</h3><p>$9.99</p><button onclick="addToCart('Chicken Pizza',9.99)">Add</button></div>
+<div class="menu-item pizza"><img src="veg pizza.jpeg"><h3>Veg Pizza</h3><p>$7.99</p><button onclick="addToCart('Veg Pizza',7.99)">Add</button></div>
+<div class="menu-item pizza"><img src="paneer pizza.avif"><h3>Paneer Pizza</h3><p>$8.99</p><button onclick="addToCart('Paneer Pizza',8.99)">Add</button></div>
+
+<!-- DESSERT -->
+<div class="menu-item dessert"><img src="gulab jamun.jpg"><h3>Gulab Jamun</h3><p>$4.99</p><button onclick="addToCart('Gulab Jamun',4.99)">Add</button></div>
+<div class="menu-item dessert"><img src="ice cream.jpg"><h3>Ice Cream</h3><p>$3.99</p><button onclick="addToCart('Ice Cream',3.99)">Add</button></div>
+
+<!-- DRINKS -->
+<div class="menu-item drink"><img src="coke.jpg"><h3>Coke</h3><p>$2.99</p><button onclick="addToCart('Cold Drink',2.99)">Add</button></div>
+<div class="menu-item drink"><img src="milkshake.jpg"><h3></h3>Milkshake</h3><p>$4.49</p><button onclick="addToCart('Chocolate Milkshake',4.49)">Add</button></div>
+
+</section>
+
+<!-- CART -->
+<aside class="cart-section">
+    <h2>🛒 Your Cart</h2>
+    <div id="empty-cart">Your cart is empty 🍽</div>
+    <ul id="cart-items"></ul>
+    <div class="cart-footer">
+        <span>Total</span>
+        <strong>$<span id="total">0.00</span></strong>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+</aside>
+
+</main>
+
+<!-- CHECKOUT -->
+<div class="overlay" id="overlay"></div>
+<div class="checkout-modal" id="checkoutModal">
+    <h2>Checkout</h2>
+
+    <div class="checkout-section">
+        <h3>Order Summary</h3>
+        <div id="checkout-items"></div>
+        <p class="checkout-total">Total: $<span id="checkout-total"></span></p>
+    </div>
+
+    <div class="checkout-section">
+        <h3>Payment Method</h3>
+        <label><input type="radio" name="pay" checked> 💳 Card</label>
+        <label><input type="radio" name="pay"> 📱 UPI</label>
+        <label><input type="radio" name="pay"> 💵 Cash on Delivery</label>
+    </div>
+
+    <button class="pay-btn" onclick="placeOrder()">Pay & Place Order</button>
+    <button class="close-btn" onclick="closeCheckout()">Cancel</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
